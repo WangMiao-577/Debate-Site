@@ -245,6 +245,22 @@ button { cursor: pointer; }
 .clock.over { animation: flash .5s steps(2, end) infinite; }
 @keyframes flash { to { color: transparent; } }
 
+.stage.duo .clock {
+  left: 28.92%; right: auto; transform: translateX(-50%);
+  top: 57.04vh; font-size: calc(var(--u) * 13.85);
+}
+.stage.duo #clockR { left: 71.08%; }
+
+.duo-label {
+  position: absolute; top: 82.9vh; left: 28.92%; transform: translateX(-50%);
+  font-family: var(--serif); font-weight: 900; font-size: calc(var(--u) * 3.5); line-height: 1;
+  white-space: nowrap; text-shadow: 0 .06em .3em rgba(3, 6, 14, .8);
+}
+#duoLabelR { left: 71.08%; }
+
+:where(.stage.duo.pro) .clock, :where(.stage.duo.pro) .duo-label { color: var(--red); }
+:where(.stage.duo.con) .clock, :where(.stage.duo.con) .duo-label { color: var(--blue); }
+
 .note {
   position: absolute; top: 80.4vh; left: 0; right: 0; margin: 0;
   font-size: calc(var(--u) * 1.3); letter-spacing: .05em; color: rgba(255, 255, 255, .72);
@@ -275,6 +291,9 @@ button { cursor: pointer; }
 }
 .controls:hover, .controls:focus-within { --op: 1; background: rgba(16, 22, 25, .9); }
 .controls > * { opacity: var(--op); transition: opacity .25s; }
+.stage.duo ~ .controls, .stage.duo ~ .controls:hover, .stage.duo ~ .controls:focus-within {
+  background: rgba(14, 20, 24, .46);
+}
 
 .controls button {
   display: inline-flex; align-items: center; gap: .35em; line-height: 1.2;
@@ -293,6 +312,7 @@ button { cursor: pointer; }
 }
 .grid .label { color: rgba(255, 255, 255, .72); text-align: right; white-space: nowrap; }
 .grid .btns { display: flex; gap: .35em; }
+.duo-row { display: contents; }
 
 #quickDialog { padding: 1.3em 1.4em 1.1em; width: calc(var(--u) * 34); max-width: 92vw; }
 #quickDialog h3 { margin-bottom: .6em; }

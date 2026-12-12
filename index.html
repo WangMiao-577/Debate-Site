@@ -90,9 +90,14 @@
   <main class="stage" id="stage">
     <h2 class="event" id="eventName"></h2>
     <h1 class="stage-title" id="stageTitle">开场</h1>
-    <div class="clock" id="clock" hidden>
+    <div class="clock" id="clockL" hidden>
       <span class="d"></span><span class="d"></span><span class="colon">:</span><span class="d"></span><span class="d"></span>
     </div>
+    <div class="clock" id="clockR" hidden>
+      <span class="d"></span><span class="d"></span><span class="colon">:</span><span class="d"></span><span class="d"></span>
+    </div>
+    <div class="duo-label" id="duoLabelL" hidden></div>
+    <div class="duo-label" id="duoLabelR" hidden></div>
     <p class="note" id="stageNote"></p>
   </main>
 
@@ -110,6 +115,13 @@
         <button id="btnStart"><svg><use href="#i-play"/></svg><span id="startLabel">启动计时(空格)</span></button>
         <button id="btnPause"><svg><use href="#i-pause"/></svg>中断(P)</button>
         <button id="btnReset"><svg><use href="#i-reset"/></svg>重置</button>
+      </div>
+      <div class="duo-row" id="duoRow" hidden>
+        <span class="label">计时控制:</span>
+        <div class="btns">
+          <button id="btnDuoL"><svg><use href="#i-play"/></svg><span>启动一辩(逗号)</span></button>
+          <button id="btnDuoR"><svg><use href="#i-play"/></svg><span>启动二辩(句号)</span></button>
+        </div>
       </div>
       <span class="label">环节切换:</span>
       <div class="btns">
