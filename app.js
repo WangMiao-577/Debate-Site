@@ -84,19 +84,20 @@ function tone(freq, at, dur, vol = 0.25, type = 'sine') {
   osc.stop(t + dur + 0.05);
 }
 
-const laugh = new Audio('assets/laughter.m4a');
-laugh.preload = 'auto';
+const warn30Clip = new Audio('assets/warn30.m4a');
+const endClip = new Audio('assets/laughter.m4a');
+[warn30Clip, endClip].forEach((clip) => { clip.preload = 'auto'; });
+
+function playClip(clip) {
+  clip.currentTime = 0;
+  clip.play().catch(() => {});
+}
 
 const sfx = {
-  warn30() { tone(880, 0, 0.35); tone(1174.7, 0.18, 0.5); },
-  warn5() {
-    laugh.currentTime = 0;
-    laugh.play().catch(() => {});
-  },
+  warn30() { playClip(warn30Clip); },
+  warn5() { [0, 0.35, 0.7].forEach((t) => tone(1318.5, t, 0.12, 0.2, 'triangle')); },
   tick() { tone(1318.5, 0, 0.12, 0.2, 'triangle'); },
-  end() {
-    [0, 0.5, 1.0].forEach((t) => { tone(659.3, t, 0.45, 0.3); tone(1318.5, t, 0.45, 0.12); });
-  },
+  end() { playClip(endClip); },
 };
 
 /* ---------- 主页 ---------- */
