@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>未黛杯 · 辩论计时器</title>
+<title>辩论计时器</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -30,8 +30,8 @@
   <header class="home-head">
     <img class="home-logo pro" src="assets/frog.png" alt="">
     <div class="home-title">
-      <h1>未黛杯 · 辩论计时器</h1>
-      <p>填写赛事信息后进入计时页，赛制与辩题可随时调整</p>
+      <h1><span id="homeBrand" class="brand-slot"></span> · 辩论计时器</h1>
+      <p>填写赛事信息后进入计时页，赛制、模块与辩题可随时调整</p>
     </div>
     <img class="home-logo con" src="assets/dragon.png" alt="">
   </header>
@@ -39,32 +39,52 @@
   <div class="home-body">
     <form id="setup" class="card setup">
       <h2>赛前设置</h2>
-      <label>赛事名称
-        <input id="inEvent" name="event" maxlength="30" required>
-      </label>
+      <div class="pair">
+        <label>赛事名称
+          <input id="inEvent" name="event" maxlength="30" placeholder="赛事名称">
+        </label>
+        <label>品牌标识（可选）
+          <input id="inBrand" name="brand" maxlength="20" placeholder="显示在标题与品牌位">
+        </label>
+      </div>
       <div class="side pro">
         <h3>正方</h3>
-        <label>队伍名称
-          <input id="inPro" name="pro" maxlength="16" placeholder="正方队伍名称">
-        </label>
-        <label>辩题
-          <input id="inMotionPro" name="motionPro" maxlength="60" placeholder="正方持方辩题">
-        </label>
+        <div class="pair">
+          <label>队伍名称
+            <input id="inPro" name="pro" maxlength="16" placeholder="正方队伍名称">
+          </label>
+          <label>辩题
+            <input id="inMotionPro" name="motionPro" maxlength="60" placeholder="正方持方辩题">
+          </label>
+        </div>
       </div>
       <div class="side con">
         <h3>反方</h3>
-        <label>队伍名称
-          <input id="inCon" name="con" maxlength="16" placeholder="反方队伍名称">
-        </label>
-        <label>辩题
-          <input id="inMotionCon" name="motionCon" maxlength="60" placeholder="反方持方辩题">
-        </label>
+        <div class="pair">
+          <label>队伍名称
+            <input id="inCon" name="con" maxlength="16" placeholder="反方队伍名称">
+          </label>
+          <label>辩题
+            <input id="inMotionCon" name="motionCon" maxlength="60" placeholder="反方持方辩题">
+          </label>
+        </div>
       </div>
+      <fieldset class="modules">
+        <legend>功能模块</legend>
+        <label><input type="checkbox" id="modRaid"> 奇袭</label>
+        <label><input type="checkbox" id="modCue30"> 30秒提示音</label>
+        <label><input type="checkbox" id="modCue5"> 5秒提示音</label>
+        <label><input type="checkbox" id="modCueEnd"> 时间到提示音</label>
+      </fieldset>
       <button class="primary" type="submit">进入计时</button>
     </form>
 
     <div class="card flow">
-      <h2>赛制流程</h2>
+      <div class="flow-head">
+        <h2>赛制流程</h2>
+        <select id="homeFormat" aria-label="赛制预设"></select>
+        <button type="button" id="editFormat">编辑赛制</button>
+      </div>
       <div id="flowList"></div>
     </div>
   </div>
@@ -102,7 +122,7 @@
   </main>
 
   <footer class="brand">
-    <img src="assets/frog.png" alt=""><img src="assets/dragon.png" alt=""><span>未黛杯辩论计时器</span>
+    <img src="assets/frog.png" alt=""><img src="assets/dragon.png" alt=""><span id="brandText"></span>
   </footer>
 
   <aside class="controls">
@@ -128,11 +148,13 @@
         <button id="btnPrev"><svg><use href="#i-prev"/></svg>上一个环节(←)</button>
         <button id="btnNext"><svg><use href="#i-next"/></svg>下一个环节(→)</button>
       </div>
-      <span class="label">试音环节:</span>
-      <div class="btns">
-        <button id="btnS30"><svg><use href="#i-sound"/></svg>30秒(Q)</button>
-        <button id="btnS5"><svg><use href="#i-bell"/></svg>5秒(W)</button>
-        <button id="btnEnd"><svg><use href="#i-clock"/></svg>时间到(E)</button>
+      <div class="mod-row" id="soundRow">
+        <span class="label">试音环节:</span>
+        <div class="btns">
+          <button id="btnS30"><svg><use href="#i-sound"/></svg>30秒(Q)</button>
+          <button id="btnS5"><svg><use href="#i-bell"/></svg>5秒(W)</button>
+          <button id="btnEnd"><svg><use href="#i-clock"/></svg>时间到(E)</button>
+        </div>
       </div>
       <span class="label">额外功能:</span>
       <div class="btns">
@@ -189,6 +211,34 @@
     </form>
   </dialog>
 </section>
+
+<dialog id="formatDialog">
+  <form method="dialog" id="formatForm">
+    <div class="fmt-head">
+      <h3>赛制设置</h3>
+      <div class="fmt-presets">
+        <select id="fmtSelect" aria-label="赛制预设"></select>
+        <button type="button" id="fmtNew">新建</button>
+        <button type="button" id="fmtCopy">复制</button>
+        <button type="button" id="fmtDelete">删除</button>
+        <button type="button" id="fmtExport">导出</button>
+        <button type="button" id="fmtImport">导入</button>
+        <input type="file" id="fmtFile" accept="application/json,.json" hidden>
+        <button type="button" id="fmtReset">恢复默认</button>
+      </div>
+    </div>
+    <label class="fmt-name">赛制名称
+      <input id="fmtName" type="text" maxlength="30" placeholder="赛制名称">
+    </label>
+    <div id="fmtEditor" class="fmt-editor"></div>
+    <button type="button" id="fmtAddPhase" class="fmt-add">＋ 添加阶段</button>
+    <p class="error" id="fmtError" hidden></p>
+    <div class="dialog-btns">
+      <button class="primary" value="save">保存</button>
+      <button class="ghost" value="cancel">取消</button>
+    </div>
+  </form>
+</dialog>
 
 <script src="app.js"></script>
 </body>
